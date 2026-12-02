@@ -1,0 +1,87 @@
+# AWS VPC Peering – Project Documentation
+
+## 1. Introduction
+
+AWS VPC Peering is a networking connection that allows two Virtual Private Clouds (VPCs) to communicate privately using their private IP addresses.
+
+This project demonstrates secure communication between two separate VPCs using AWS networking services.
+
+## 2. Project Objectives
+
+- Create two separate Virtual Private Clouds.
+- Configure public and private subnets.
+- Establish a VPC Peering connection.
+- Configure route tables and security groups.
+- Launch EC2 instances in different subnets.
+- Test connectivity between instances in separate VPCs.
+
+## 3. AWS Services Used
+
+- Amazon Virtual Private Cloud (VPC)
+- Amazon EC2
+- VPC Peering
+- Route Tables
+- Internet Gateway
+- Security Groups
+
+## 4. Network Configuration
+
+**VPC A**
+- CIDR Block: `10.10.0.0/16`
+- Public Subnet: `10.10.1.0/24`
+- Private Subnet: `10.10.2.0/24`
+- Instances: Bastion and App-A
+
+**VPC B**
+- CIDR Block: `10.20.0.0/16`
+- Private Subnet: `10.20.1.0/24`
+- Instance: App-B
+
+**AWS Region:** Asia Pacific (Sydney) – `ap-southeast-2`
+
+## 5. EC2 Instance Configuration
+
+Three Amazon EC2 instances were launched:
+
+1. Bastion – deployed in the public subnet of VPC A.
+2. App-A – deployed in the private subnet of VPC A.
+3. App-B – deployed in the private subnet of VPC B.
+
+App-A and App-B were configured without public IPv4 addresses.
+
+## 6. VPC Peering Implementation
+
+A VPC Peering connection was established between VPC A and VPC B.
+
+The peering connection successfully reached the **Active** state.
+
+## 7. Route Table Configuration
+
+Three route tables were configured:
+
+**Public Route Table – VPC A**
+- Local route: `10.10.0.0/16`
+- Internet route: `0.0.0.0/0` through Internet Gateway
+- Peering route: `10.20.0.0/16` through VPC Peering
+
+**Private Route Table – VPC A**
+- Local route: `10.10.0.0/16`
+- Peering route: `10.20.0.0/16`
+
+**Private Route Table – VPC B**
+- Local route: `10.20.0.0/16`
+- Peering route: `10.10.0.0/16`
+
+## 8. Security Group Configuration
+
+Security groups were configured to allow SSH traffic using TCP port 22.
+
+The Bastion instance's private IP address was used as the source for SSH access to App-A and App-B.
+
+## 9. Connectivity Testing
+
+Connectivity was tested from the Bastion instance using TCP port 22.
+
+**Test Results:**
+
+- Bastion to App-A (`10.10.2
