@@ -15,6 +15,23 @@ The project uses Amazon EC2 instances, public and private subnets, route tables,
 - Internet Gateway
 - Security Groups
 
+---
+
+## Project Resources
+
+- [Project Architecture](architecture/architecture.md)
+- [Detailed Project Documentation](documentation/project-report.md)
+- [AWS Screenshots](screenshots/)
+
+## Project Verification
+
+The VPC Peering connection was verified as Active. TCP port 22 connectivity from the Bastion instance to App-A and App-B was successfully tested.
+
+## Author
+
+BCA Student | AWS Cloud & DevOps Learner
+
+**Internship Project – EWB Courses | December 2026**
 ## Network Architecture
 
 **VPC A**
